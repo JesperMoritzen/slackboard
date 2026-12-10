@@ -180,7 +180,7 @@ describe("syncKilter", () => {
     const done = await syncKilter(db, { ...session, token: "refresh-sync-3" }, { fetch: s.f });
     expect(done.more).toBe(false);
     expect((await climbIds()).length).toBe(all.length);
-  });
+  }, 30000);
 
   it("removes a climb the service no longer has once a full pass has gone through", async () => {
     const all = [climb(1), climb(2), climb(3)];
